@@ -1,6 +1,7 @@
 import QtQuick
 import qs.Common
 import qs.Widgets
+import qs.DCommon.Widgets
 
 // Tappable chip used for effects, flags and choices.
 Rectangle {
@@ -24,7 +25,7 @@ Rectangle {
         anchors.centerIn: parent
         spacing: Theme.spacingXS
         width: Math.min(implicitWidth, chip.width - Theme.spacingS * 2)
-        DankIcon {
+        DIcon {
             id: chipIcon
             name: chip.icon
             visible: chip.icon !== ""

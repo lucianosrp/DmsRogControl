@@ -5,6 +5,7 @@ import qs.Common
 import qs.Services
 import qs.Widgets
 import qs.Modules.Plugins
+import qs.DCommon.Widgets
 
 PluginComponent {
     id: root
@@ -28,7 +29,7 @@ PluginComponent {
                 anchors.centerIn: parent
                 spacing: Theme.spacingXS
 
-                DankIcon {
+                DIcon {
                     anchors.verticalCenter: parent.verticalCenter
                     visible: svc.showProfileInBar && svc.hasPlatform
                     name: svc.profileIcon(svc.platformProfile)
@@ -36,7 +37,7 @@ PluginComponent {
                     color: Theme.surfaceText
                 }
 
-                DankIcon {
+                DIcon {
                     anchors.verticalCenter: parent.verticalCenter
                     name: svc.available ? "keyboard" : "keyboard_off"
                     size: root.iconSize
@@ -78,14 +79,14 @@ PluginComponent {
                 id: vCol
                 anchors.centerIn: parent
                 spacing: Theme.spacingXS
-                DankIcon {
+                DIcon {
                     anchors.horizontalCenter: parent.horizontalCenter
                     visible: svc.showProfileInBar && svc.hasPlatform
                     name: svc.profileIcon(svc.platformProfile)
                     size: root.iconSize
                     color: Theme.surfaceText
                 }
-                DankIcon {
+                DIcon {
                     anchors.horizontalCenter: parent.horizontalCenter
                     name: svc.available ? "keyboard" : "keyboard_off"
                     size: root.iconSize
@@ -136,14 +137,14 @@ PluginComponent {
             headerActions: Component {
                 Row {
                     spacing: 2
-                    DankActionButton {
+                    DActionButton {
                         iconName: svc.heroHidden ? "laptop_chromebook" : "hide_image"
                         iconColor: Theme.surfaceVariantText
                         buttonSize: 28
                         tooltipText: svc.heroHidden ? "Show laptop" : "Hide laptop"
                         onClicked: svc.saveSetting("heroHidden", !svc.heroHidden)
                     }
-                    DankActionButton {
+                    DActionButton {
                         iconName: "refresh"
                         iconColor: Theme.surfaceVariantText
                         buttonSize: 28
@@ -190,7 +191,7 @@ PluginComponent {
                     }
                 }
 
-                DankTabBar {
+                DTabBar {
                     id: tabBar
                     visible: svc.available
                     width: parent.width

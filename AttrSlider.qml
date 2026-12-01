@@ -1,6 +1,7 @@
 import QtQuick
 import qs.Common
 import qs.Widgets
+import qs.DCommon.Widgets
 
 // Labelled slider that only commits on release / click / wheel, and snaps back
 // to the daemon's value whenever it isn't being dragged.
@@ -39,7 +40,7 @@ Column {
             font.weight: Font.Medium
             color: Theme.surfaceText
         }
-        DankActionButton {
+        DActionButton {
             id: resetBtn
             anchors.right: parent.right
             anchors.verticalCenter: parent.verticalCenter
@@ -53,7 +54,7 @@ Column {
         }
     }
 
-    DankSlider {
+    DSlider {
         id: slider
         width: parent.width
         minimum: as.minimum

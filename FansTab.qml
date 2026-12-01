@@ -1,6 +1,7 @@
 import QtQuick
 import qs.Common
 import qs.Widgets
+import qs.DCommon.Widgets
 
 Column {
     id: tab
@@ -39,7 +40,7 @@ Column {
         icon: "mode_fan"
         subtitle: tab.anyEnabled ? "Custom curves active for " + tab.ctl.profileName(tab.effectiveProfile) : "Firmware default curves for " + tab.ctl.profileName(tab.effectiveProfile)
         trailing: Component {
-            DankToggle {
+            DToggle {
                 hideText: true
                 checked: tab.anyEnabled
                 onToggled: checked => tab.ctl.setFanCurvesEnabled(tab.effectiveProfile, checked)
@@ -99,7 +100,7 @@ Column {
             width: parent.width
             height: fanEnable.height
             visible: tab.curve !== null
-            DankToggle {
+            DToggle {
                 id: fanEnable
                 text: "Use this curve for " + (tab.curve ? tab.ctl.fanName(tab.curve[0]) : "")
                 checked: tab.curve ? tab.curve[3] : false
@@ -109,7 +110,7 @@ Column {
 
         Row {
             spacing: Theme.spacingS
-            DankButton {
+            DButton {
                 text: "Apply"
                 iconName: "check"
                 enabled: tab.dirty
@@ -119,7 +120,7 @@ Column {
                     tab.discard();
                 }
             }
-            DankButton {
+            DButton {
                 text: "Revert"
                 iconName: "undo"
                 enabled: tab.dirty
@@ -128,7 +129,7 @@ Column {
                 textColor: Theme.surfaceText
                 onClicked: tab.discard()
             }
-            DankButton {
+            DButton {
                 text: tab.confirmReset ? "Confirm reset" : "Defaults"
                 iconName: "restart_alt"
                 backgroundColor: tab.confirmReset ? Theme.error : Theme.surfaceContainerHighest

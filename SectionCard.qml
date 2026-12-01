@@ -1,6 +1,7 @@
 import QtQuick
 import qs.Common
 import qs.Widgets
+import qs.DCommon.Widgets
 
 // Card with a clickable header that collapses the body. Collapsed state is
 // persisted through the plugin controller (found via the enclosing tab's `ctl`).
@@ -60,7 +61,7 @@ StyledRect {
                 id: titleRow
                 anchors.verticalCenter: parent.verticalCenter
                 spacing: Theme.spacingS
-                DankIcon {
+                DIcon {
                     name: card.icon
                     size: Theme.iconSize - 2
                     color: Theme.primary
@@ -92,7 +93,7 @@ StyledRect {
                     anchors.verticalCenter: parent.verticalCenter
                     sourceComponent: card.trailing
                 }
-                DankIcon {
+                DIcon {
                     visible: card.collapsible && card.ctl !== null
                     anchors.verticalCenter: parent.verticalCenter
                     name: "expand_more"

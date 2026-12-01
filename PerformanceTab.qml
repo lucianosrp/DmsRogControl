@@ -1,6 +1,7 @@
 import QtQuick
 import qs.Common
 import qs.Widgets
+import qs.DCommon.Widgets
 
 Column {
     id: tab
@@ -58,10 +59,10 @@ Column {
                     Row {
                         anchors.verticalCenter: parent.verticalCenter
                         spacing: Theme.spacingXS
-                        DankIcon { name: autoCol.modelData.icon; size: Theme.iconSizeSmall; color: Theme.surfaceVariantText; anchors.verticalCenter: parent.verticalCenter }
+                        DIcon { name: autoCol.modelData.icon; size: Theme.iconSizeSmall; color: Theme.surfaceVariantText; anchors.verticalCenter: parent.verticalCenter }
                         SubLabel { text: autoCol.modelData.label + ": switch automatically"; anchors.verticalCenter: parent.verticalCenter }
                     }
-                    DankToggle {
+                    DToggle {
                         id: autoToggle
                         anchors.right: parent.right
                         hideText: true
@@ -85,7 +86,7 @@ Column {
         collapsedByDefault: true
         icon: "energy_program_saving"
         trailing: Component {
-            DankToggle {
+            DToggle {
                 hideText: true
                 checked: tab.ctl.platform.PlatformProfileLinkedEpp === true
                 onToggled: checked => tab.ctl.setPlatform("PlatformProfileLinkedEpp", "b", checked)
@@ -102,7 +103,7 @@ Column {
                 width: parent.width
                 spacing: Theme.spacingXS
                 SubLabel { text: eppCol.modelData.label }
-                DankDropdown {
+                DDropdown {
                     id: eppDrop
                     width: parent.width
                     dropdownWidth: parent.width
@@ -129,7 +130,7 @@ Column {
         icon: "tune"
         subtitle: "Tuning for " + tab.ctl.profileName(tab.ctl.platformProfile) + (tab.ctl.onAc ? " on AC" : " on battery")
         trailing: Component {
-            DankToggle {
+            DToggle {
                 hideText: true
                 enabled: tab.ctl.tuningEnabled || tab.ctl.activeProfileHasCustomFans
                 checked: tab.ctl.tuningEnabled
@@ -187,7 +188,7 @@ Column {
         title: "NVIDIA"
         collapsedByDefault: true
         icon: "developer_board"
-        DankToggle {
+        DToggle {
             width: parent.width
             text: "Stop nvidia-powerd on battery"
             description: "Saves power by disabling Dynamic Boost's daemon when unplugged."

@@ -1,6 +1,7 @@
 import QtQuick
 import qs.Common
 import qs.Widgets
+import qs.DCommon.Widgets
 
 Column {
     id: tab
@@ -37,7 +38,7 @@ Column {
             x: Theme.spacingM
             anchors.verticalCenter: parent.verticalCenter
             spacing: Theme.spacingS
-            DankIcon { name: "restart_alt"; size: Theme.iconSize; color: Theme.warning; anchors.verticalCenter: parent.verticalCenter }
+            DIcon { name: "restart_alt"; size: Theme.iconSize; color: Theme.warning; anchors.verticalCenter: parent.verticalCenter }
             StyledText {
                 width: tab.width - Theme.spacingM * 2 - Theme.iconSize - Theme.spacingS
                 wrapMode: Text.WordWrap
@@ -76,7 +77,7 @@ Column {
                     onClicked: tab.ctl.setPlatform("ChargeControlEndThreshold", "y", modelData)
                 }
             }
-            DankButton {
+            DButton {
                 text: "Charge to 100% once"
                 iconName: "bolt"
                 buttonHeight: 36

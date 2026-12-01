@@ -1,6 +1,7 @@
 import QtQuick
 import qs.Common
 import qs.Widgets
+import qs.DCommon.Widgets
 
 Column {
     id: tab
@@ -14,7 +15,7 @@ Column {
         title: "Keyboard"
         icon: "keyboard"
         trailing: Component {
-            DankToggle {
+            DToggle {
                 hideText: true
                 checked: tab.ctl.kbOn
                 onToggled: tab.ctl.toggleKeyboard()
@@ -25,7 +26,7 @@ Column {
             width: parent.width
             spacing: Theme.spacingXS
             SubLabel { text: "Brightness" }
-            DankButtonGroup {
+            DButtonGroup {
                 size: "small"
                 model: tab.ctl.kbSupportedBrightness.map(l => tab.ctl.brightnessNames[l] || String(l))
                 currentIndex: tab.ctl.kbSupportedBrightness.indexOf(tab.ctl.kbBrightness)
@@ -112,7 +113,7 @@ Column {
             width: parent.width
             spacing: Theme.spacingXS
             SubLabel { text: "Speed" }
-            DankButtonGroup {
+            DButtonGroup {
                 size: "small"
                 model: tab.ctl.speeds
                 currentIndex: tab.ctl.speeds.indexOf(tab.ctl.kbSpeed)
@@ -128,7 +129,7 @@ Column {
             width: parent.width
             spacing: Theme.spacingXS
             SubLabel { text: "Direction" }
-            DankButtonGroup {
+            DButtonGroup {
                 size: "small"
                 model: tab.ctl.directions
                 currentIndex: tab.ctl.directions.indexOf(tab.ctl.kbDirection)
@@ -175,7 +176,7 @@ Column {
         icon: "palette"
         subtitle: tab.ctl.correctionActive ? "Active: adjusting colours sent to the LEDs" : "Off: colours are sent as picked"
         trailing: Component {
-            DankActionButton {
+            DActionButton {
                 visible: tab.ctl.correctionActive
                 iconName: "restart_alt"
                 iconColor: Theme.surfaceVariantText
@@ -219,7 +220,7 @@ Column {
                     required property var modelData
                     spacing: Theme.spacingXS
                     Rectangle { width: 24; height: 24; radius: 12; color: modelData; border.width: 1; border.color: Theme.outlineStrong }
-                    DankIcon { name: "arrow_forward"; size: 16; color: Theme.surfaceVariantText; anchors.verticalCenter: parent.verticalCenter }
+                    DIcon { name: "arrow_forward"; size: 16; color: Theme.surfaceVariantText; anchors.verticalCenter: parent.verticalCenter }
                     Rectangle { width: 24; height: 24; radius: 12; color: tab.ctl.correct(modelData); border.width: 1; border.color: Theme.outlineStrong }
                     StyledText {
                         anchors.verticalCenter: parent.verticalCenter
@@ -240,7 +241,7 @@ Column {
         title: "Slash"
         icon: "linear_scale"
         trailing: Component {
-            DankToggle {
+            DToggle {
                 hideText: true
                 checked: tab.ctl.slashEnabled
                 onToggled: checked => tab.ctl.setSlashEnabled(checked)
@@ -252,7 +253,7 @@ Column {
             spacing: Theme.spacingXS
             opacity: tab.ctl.slashEnabled ? 1 : 0.5
             SubLabel { text: "Animation" }
-            DankDropdown {
+            DDropdown {
                 id: slashDropdown
                 width: parent.width
                 dropdownWidth: parent.width
@@ -287,7 +288,7 @@ Column {
             spacing: Theme.spacingXS
             opacity: tab.ctl.slashEnabled ? 1 : 0.5
             SubLabel { text: "Animation interval" }
-            DankButtonGroup {
+            DButtonGroup {
                 size: "small"
                 model: ["0", "1", "2", "3", "4", "5"]
                 currentIndex: tab.ctl.slashInterval
