@@ -42,6 +42,11 @@ Singleton {
     readonly property bool tintPill: pluginData.tintPill !== false
     readonly property bool scrollBrightness: pluginData.scrollBrightness !== false
     readonly property bool showProfileInBar: pluginData.showProfileInBar !== false
+    // "both" | "keyboard" | "profile". Falls back to the legacy showProfileInBar toggle.
+    readonly property string barIndicator: pluginData.barIndicator || (showProfileInBar ? "both" : "keyboard")
+    // Profile-only needs platform profile support; otherwise keep the keyboard icon so the pill is never empty.
+    readonly property bool barShowsProfile: barIndicator !== "keyboard" && hasPlatform
+    readonly property bool barShowsKeyboard: barIndicator !== "profile" || !hasPlatform
     readonly property string rightClickAction: pluginData.rightClickAction || "keyboard"
     readonly property int ledSaturation: pluginData.ledSaturation || 100
     readonly property int ledGamma: pluginData.ledGamma || 100

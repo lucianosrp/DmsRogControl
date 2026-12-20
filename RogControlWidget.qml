@@ -30,7 +30,7 @@ PluginComponent {
 
                 DankIcon {
                     anchors.verticalCenter: parent.verticalCenter
-                    visible: svc.showProfileInBar && svc.hasPlatform
+                    visible: svc.barShowsProfile
                     name: svc.profileIcon(svc.platformProfile)
                     size: root.iconSize
                     color: Theme.surfaceText
@@ -38,6 +38,7 @@ PluginComponent {
 
                 DankIcon {
                     anchors.verticalCenter: parent.verticalCenter
+                    visible: svc.barShowsKeyboard
                     name: svc.available ? "keyboard" : "keyboard_off"
                     size: root.iconSize
                     color: svc.accentColor
@@ -46,7 +47,7 @@ PluginComponent {
                 Row {
                     anchors.verticalCenter: parent.verticalCenter
                     spacing: 2
-                    visible: svc.hasKeyboard
+                    visible: svc.hasKeyboard && svc.barShowsKeyboard
                     Repeater {
                         model: Math.max(0, svc.kbSupportedBrightness.length - 1)
                         Rectangle {
@@ -80,13 +81,14 @@ PluginComponent {
                 spacing: Theme.spacingXS
                 DankIcon {
                     anchors.horizontalCenter: parent.horizontalCenter
-                    visible: svc.showProfileInBar && svc.hasPlatform
+                    visible: svc.barShowsProfile
                     name: svc.profileIcon(svc.platformProfile)
                     size: root.iconSize
                     color: Theme.surfaceText
                 }
                 DankIcon {
                     anchors.horizontalCenter: parent.horizontalCenter
+                    visible: svc.barShowsKeyboard
                     name: svc.available ? "keyboard" : "keyboard_off"
                     size: root.iconSize
                     color: svc.accentColor

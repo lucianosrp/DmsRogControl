@@ -44,11 +44,16 @@ PluginSettings {
         defaultValue: true
     }
 
-    ToggleSetting {
-        settingKey: "showProfileInBar"
-        label: "Show platform profile in bar"
-        description: "Adds the Quiet / Balanced / Performance icon next to the keyboard icon."
-        defaultValue: true
+    SelectionSetting {
+        settingKey: "barIndicator"
+        label: "Bar icon shows"
+        description: "Choose what the bar pill displays. The full panel is always available on click."
+        options: [
+            {label: "Keyboard and platform profile", value: "both"},
+            {label: "Keyboard only", value: "keyboard"},
+            {label: "Platform profile only", value: "profile"}
+        ]
+        defaultValue: root.loadValue("showProfileInBar", true) === false ? "keyboard" : "both"
     }
 
     SelectionSetting {
